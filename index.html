@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Celebrate Breath – Meditation</title>
+    <style>
+        /* ── reset & base ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            background: #0f0b0a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(180, 80, 30, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(120, 40, 80, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 100%, rgba(200, 120, 50, 0.08) 0%, transparent 50%);
+        }
+
+        /* ── main card ── */
+        .container {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(30, 20, 18, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 48px 48px 32px 32px;
+            padding: 32px 28px 28px;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 215, 150, 0.08);
+            border: 1px solid rgba(220, 160, 100, 0.10);
+            transition: all 0.3s ease;
+        }
+
+        /* ── header ── */
+        .header {
+            text-align: center;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(220, 160, 100, 0.08);
+            margin-bottom: 22px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #f7d6a0 0%, #e8b07a 40%, #d4905a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(220, 150, 70, 0.15);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header h1 span {
+            font-size: 2rem;
+            -webkit-text-fill-color: initial;
+            color: #e8b07a;
+        }
+
+        .header .sub {
+            font-size: 0.9rem;
+            color: rgba(210, 180, 150, 0.6);
+            letter-spacing: 2px;
+            margin-top: 4px;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* ── canvas wrapper ── */
+        .visual-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-height: 520px;
+            margin: 0 auto 16px;
+            border-radius: 32px;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 50%, rgba(60, 35, 25, 0.6) 0%, rgba(15, 10, 8, 0.95) 100%);
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.6), 0 8px 32px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(220, 160, 100, 0.06);
+        }
+
+        .visual-wrapper canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* instruction overlay inside canvas area */
+        .instruction-overlay {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 7, 6, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 8px 28px;
+            border-radius: 60px;
+            border: 1px solid rgba(220, 170, 110, 0.12);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            pointer-events: none;
+            white-space: nowrap;
+            transition: all 0.4s ease;
+        }
+
+        .instruction-overlay .main-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #f5e6d0;
+            letter-spacing: 1px;
+        }
+        .instruction-overlay .sub-text {
+            font-size: 0.7rem;
+            color: rgba(210, 180, 150, 0.5);
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        /* ── mode selector ── */
+        .mode-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 10px 0 6px;
+        }
+
+        .mode-btn {
+            background: rgba(40, 28, 24, 0.6);
+            border: 1px solid rgba(220, 160, 100, 0.08);
+            border-radius: 20px;
+            padding: 12px 6px 10px;
+            color: rgba(210, 185, 160, 0.6);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            line-height: 1.3;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            font-family: inherit;
+        }
+
+        .mode-btn .icon {
+            display: block;
+            font-size: 1.4rem;
+            margin-bottom: 2px;
+        }
+        .mode-btn .label {
+            display: block;
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        .mode-btn:hover {
+            background: rgba(60, 42, 34, 0.8);
+            border-color: rgba(220, 170, 110, 0.2);
+            color: #e8d5c0;
+            transform: translateY(-1px);
+        }
+
+        .mode-btn.active {
+            background: rgba(180, 110, 60, 0.25);
+            border-color: rgba(220, 170, 110, 0.35);
+            color: #f5e6d0;
+            box-shadow: 0 0 30px rgba(200, 140, 70, 0.06);
+        }
+
+        .mode-btn.active .label {
+            color: #e8c8a0;
+        }
+
+        /* ── footer quote ── */
+        .footer-quote {
+            text-align: center;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(220, 160, 100, 0.06);
+            font-size: 0.8rem;
+            color: rgba(180, 155, 135, 0.35);
+            letter-spacing: 1.5px;
+            font-weight: 300;
+            font-style: italic;
+        }
+        .footer-quote strong {
+            color: rgba(200, 170, 140, 0.5);
+            font-style: normal;
+            font-weight: 400;
+        }
+
+        /* ── responsive ── */
+        @media (max-width: 640px) {
+            .container {
+                padding: 18px 14px 18px;
+                border-radius: 32px 32px 24px 24px;
+            }
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            .header .sub {
+                font-size: 0.7rem;
+            }
+            .mode-selector {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+            }
+            .mode-btn {
+                padding: 10px 4px 8px;
+                font-size: 0.65rem;
+                border-radius: 16px;
+            }
+            .mode-btn .icon {
+                font-size: 1.2rem;
+            }
+            .instruction-overlay {
+                bottom: 16px;
+                padding: 5px 18px;
+                white-space: normal;
+            }
+            .instruction-overlay .main-text {
+                font-size: 0.9rem;
+            }
+            .instruction-overlay .sub-text {
+                font-size: 0.6rem;
+            }
+            .footer-quote {
+                font-size: 0.65rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .mode-btn .label {
+                font-size: 0.55rem;
+            }
+            .mode-btn .icon {
+                font-size: 1rem;
+            }
+            .instruction-overlay .main-text {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- header -->
+        <div class="header">
+            <h1>
+                <span>🧘</span> Celebrate Breath
+            </h1>
+            <div class="sub">— take care of yourself, serve yourself, and you can serve the world —</div>
+        </div>
+
+        <!-- visualization -->
+        <div class="visual-wrapper">
+            <canvas id="meditationCanvas" width="800" height="800"></canvas>
+            <div class="instruction-overlay" id="instructionOverlay">
+                <div class="main-text" id="mainInstruction">Breathe in</div>
+                <div class="sub-text" id="subInstruction">pranayama · 4s in · 4s out</div>
+            </div>
+        </div>
+
+        <!-- mode selector -->
+        <div class="mode-selector" id="modeSelector">
+            <button class="mode-btn active" data-mode="pranayama">
+                <span class="icon">🌬️</span>
+                <span class="label">Pranayama</span>
+            </button>
+            <button class="mode-btn" data-mode="boxbreath">
+                <span class="icon">▢</span>
+                <span class="label">Box Breath</span>
+            </button>
+            <button class="mode-btn" data-mode="mindfulness">
+                <span class="icon">🌸</span>
+                <span class="label">Mindfulness</span>
+            </button>
+            <button class="mode-btn" data-mode="vipassana">
+                <span class="icon">🕯️</span>
+                <span class="label">Vipassana</span>
+            </button>
+        </div>
+
+        <!-- footer -->
+        <div class="footer-quote">
+            <strong>“</strong> breath is the bridge between body &amp; mind <strong>”</strong>
+        </div>
+    </div>
+
+    <script>
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  SETUP
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        const canvas = document.getElementById('meditationCanvas');
+        const ctx = canvas.getContext('2d');
+        const W = 800,
+            H = 800;
+        canvas.width = W;
+        canvas.height = H;
+
+        const mainInst = document.getElementById('mainInstruction');
+        const subInst = document.getElementById('subInstruction');
+
+        // ── state ──
+        let mode = 'pranayama'; // 'pranayama' | 'boxbreath' | 'mindfulness' | 'vipassana'
+        let time = 0;
+        let animationId = null;
+        let isActive = true;
+
+        // ── mode config ──
+        const CONFIGS = {
+            pranayama: {
+                label: 'Pranayama',
+                sub: '4s in · 4s out',
+                inhaleDuration: 4,
+                holdInDuration: 0,
+                exhaleDuration: 4,
+                holdOutDuration: 0,
+                colors: {
+                    primary: '#e8b07a',
+                    secondary: '#c8844a',
+                    glow: 'rgba(200,140,80,0.25)',
+                    bg: 'rgba(60,35,25,0.3)',
+                },
+                shape: 'circle',
+                instructionIn: 'Breathe in',
+                instructionOut: 'Breathe out',
+            },
+            boxbreath: {
+                label: 'Box Breathing',
+                sub: '4s in · 4s hold · 4s out · 4s hold',
+                inhaleDuration: 4,
+                holdInDuration: 4,
+                exhaleDuration: 4,
+                holdOutDuration: 4,
+                colors: {
+                    primary: '#7ab8d4',
+                    secondary: '#4a8aaa',
+                    glow: 'rgba(90,160,200,0.20)',
+                    bg: 'rgba(30,50,70,0.25)',
+                },
+                shape: 'square',
+                instructionIn: 'Inhale',
+                instructionHoldIn: 'Hold',
+                instructionOut: 'Exhale',
+                instructionHoldOut: 'Hold',
+            },
+            mindfulness: {
+                label: 'Mindfulness',
+                sub: 'gentle presence · 6s in · 6s out',
+                inhaleDuration: 6,
+                holdInDuration: 0,
+                exhaleDuration: 6,
+                holdOutDuration: 0,
+                colors: {
+                    primary: '#d4a0c0',
+                    secondary: '#b07a9a',
+                    glow: 'rgba(180,110,150,0.18)',
+                    bg: 'rgba(50,30,50,0.2)',
+                },
+                shape: 'lotus',
+                instructionIn: 'Open',
+                instructionOut: 'Close',
+            },
+            vipassana: {
+                label: 'Vipassana',
+                sub: 'observe · 8s in · 8s out',
+                inhaleDuration: 8,
+                holdInDuration: 0,
+                exhaleDuration: 8,
+                holdOutDuration: 0,
+                colors: {
+                    primary: '#e8c060',
+                    secondary: '#c89030',
+                    glow: 'rgba(200,160,60,0.15)',
+                    bg: 'rgba(40,30,15,0.25)',
+                },
+                shape: 'flame',
+                instructionIn: 'Observe',
+                instructionOut: 'Release',
+            },
+        };
+
+        // ── helpers ──
+        function lerp(a, b, t) { return a + (b - a) * t; }
+
+        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+        function easeInOut(t) {
+            return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        }
+
+        // ── get phase ──
+        function getPhase(config, elapsed) {
+            const { inhaleDuration, holdInDuration, exhaleDuration, holdOutDuration } = config;
+            const cycle = inhaleDuration + holdInDuration + exhaleDuration + holdOutDuration;
+            const t = elapsed % cycle;
+
+            let phase = 'inhale';
+            let progress = 0;
+            let p = 0;
+
+            if (t < inhaleDuration) {
+                phase = 'inhale';
+                progress = t / inhaleDuration;
+                p = easeInOut(progress);
+            } else if (t < inhaleDuration + holdInDuration) {
+                phase = 'holdIn';
+                progress = (t - inhaleDuration) / (holdInDuration || 1);
+                p = 1;
+            } else if (t < inhaleDuration + holdInDuration + exhaleDuration) {
+                phase = 'exhale';
+                progress = (t - inhaleDuration - holdInDuration) / exhaleDuration;
+                p = 1 - easeInOut(progress);
+            } else {
+                phase = 'holdOut';
+                progress = (t - inhaleDuration - holdInDuration - exhaleDuration) / (holdOutDuration || 1);
+                p = 0;
+            }
+
+            return { phase, progress: clamp(progress, 0, 1), p, t, cycle };
+        }
+
+        // ── drawing functions ──
+        function drawPranayama(p, config) {
+            const { primary, secondary, glow } = config.colors;
+            const cx = W / 2,
+                cy = H / 2;
+            const baseR = 140,
+                maxR = 260;
+            const r = lerp(baseR, maxR, p);
+
+            // bg glow
+            const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR + 60);
+            grad.addColorStop(0, glow);
+            grad.addColorStop(0.5, 'rgba(0,0,0,0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, maxR + 60, 0, Math.PI * 2);
+            ctx.fill();
+
+            // main circle
+            const g = ctx.createRadialGradient(cx - r * 0.2, cy - r * 0.2, 0, cx, cy, r);
+            g.addColorStop(0, primary);
+            g.addColorStop(0.6, secondary);
+            g.addColorStop(1, 'rgba(60,35,20,0.3)');
+            ctx.shadowColor = primary;
+            ctx.shadowBlur = 60 * (0.5 + p * 0.5);
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fillStyle = g;
+            ctx.fill();
+
+            // inner glow ring
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = `rgba(255,230,200,${0.08 + 0.12 * p})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r * 0.75, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // small particles
+            for (let i = 0; i < 16; i++) {
+                const angle = i / 16 * Math.PI * 2 + time * 0.05;
+                const dist = r * (0.85 + 0.15 * Math.sin(time * 0.3 + i));
+                const x = cx + Math.cos(angle) * dist;
+                const y = cy + Math.sin(angle) * dist;
+                const size = 2 + 4 * (0.5 + 0.5 * Math.sin(time * 0.5 + i * 1.7));
+                ctx.beginPath();
+                ctx.arc(x, y, size * 0.5, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,220,180,${0.15 + 0.2 * p})`;
+                ctx.fill();
+            }
+
+            ctx.shadowBlur = 0;
+        }
+
+        function drawBoxBreath(p, config, phaseData) {
+            const { primary, secondary, glow } = config.colors;
+            const cx = W / 2,
+                cy = H / 2;
+            // static box size (per user request: "static box")
+            const half = 140;
+            const size = half * 2;
+
+            // bg glow
+            const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, half + 60);
+            grad.addColorStop(0, glow);
+            grad.addColorStop(0.6, 'rgba(0,0,0,0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, half + 60, 0, Math.PI * 2);
+            ctx.fill();
+
+            // draw static square with rounded corners
+            const corner = 16;
+            ctx.shadowColor = primary;
+            ctx.shadowBlur = 40 * (0.3 + 0.7 * p);
+            ctx.beginPath();
+            ctx.moveTo(cx - half + corner, cy - half);
+            ctx.lineTo(cx + half - corner, cy - half);
+            ctx.quadraticCurveTo(cx + half, cy - half, cx + half, cy - half + corner);
+            ctx.lineTo(cx + half, cy + half - corner);
+            ctx.quadraticCurveTo(cx + half, cy + half, cx + half - corner, cy + half);
+            ctx.lineTo(cx - half + corner, cy + half);
+            ctx.quadraticCurveTo(cx - half, cy + half, cx - half, cy + half - corner);
+            ctx.lineTo(cx - half, cy - half + corner);
+            ctx.quadraticCurveTo(cx - half, cy - half, cx - half + corner, cy - half);
+            ctx.closePath();
+
+            const g = ctx.createRadialGradient(cx - half * 0.2, cy - half * 0.2, 0, cx, cy, half);
+            g.addColorStop(0, primary);
+            g.addColorStop(0.5, secondary);
+            g.addColorStop(1, 'rgba(30,40,60,0.3)');
+            ctx.fillStyle = g;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // border glow
+            ctx.strokeStyle = `rgba(255,240,220,${0.1 + 0.15 * p})`;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // ── MOVING POINTER (arrow/diamond) ──
+            const phase = phaseData.phase;
+            const progress = phaseData.progress;
+
+            let px = cx,
+                py = cy;
+            // Map phase to edges: Inhale -> Top (L->R), HoldIn -> Right (T->B), Exhale -> Bottom (R->L), HoldOut -> Left (B->T)
+            if (phase === 'inhale') {
+                px = cx - half + progress * size;
+                py = cy - half;
+            } else if (phase === 'holdIn') {
+                px = cx + half;
+                py = cy - half + progress * size;
+            } else if (phase === 'exhale') {
+                px = cx + half - progress * size;
+                py = cy + half;
+            } else if (phase === 'holdOut') {
+                px = cx - half;
+                py = cy + half - progress * size;
+            }
+
+            // draw glowing pointer (diamond)
+            const pointerSize = 18 + 6 * Math.sin(time * 0.5);
+            ctx.shadowColor = '#ffffff';
+            ctx.shadowBlur = 35;
+            ctx.fillStyle = `rgba(255, 255, 255, ${0.8 + 0.2 * p})`;
+            ctx.beginPath();
+            ctx.moveTo(px, py - pointerSize);
+            ctx.lineTo(px + pointerSize, py);
+            ctx.lineTo(px, py + pointerSize);
+            ctx.lineTo(px - pointerSize, py);
+            ctx.closePath();
+            ctx.fill();
+
+            // inner small dot
+            ctx.shadowBlur = 10;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(px, py, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // corner dots (static)
+            const corners = [
+                [-1, -1],
+                [1, -1],
+                [1, 1],
+                [-1, 1]
+            ];
+            for (const [sx, sy] of corners) {
+                const dx = cx + sx * (half - 10);
+                const dy = cy + sy * (half - 10);
+                ctx.beginPath();
+                ctx.arc(dx, dy, 5, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,240,220,${0.2 + 0.2 * p})`;
+                ctx.fill();
+            }
+            ctx.shadowBlur = 0;
+        }
+
+        function drawLotus(p, config) {
+            const { primary, secondary, glow } = config.colors;
+            const cx = W / 2,
+                cy = H / 2;
+
+            // bg glow
+            const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 280);
+            grad.addColorStop(0, glow);
+            grad.addColorStop(0.6, 'rgba(0,0,0,0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 280, 0, Math.PI * 2);
+            ctx.fill();
+
+            // ── LOTUS OPENING/CLOSING based on p ──
+            const petalCount = 16;
+            const maxR = 180;
+            const minR = 40;
+
+            // p=0 (exhale): closed, p=1 (inhale): fully open
+            const spread = 0.3 + 0.7 * p; // how far petals stretch outward
+            const petalLength = lerp(minR, maxR, p);
+            const petalWidth = lerp(6, 28, p);
+
+            for (let i = 0; i < petalCount; i++) {
+                const angle = i / petalCount * Math.PI * 2 - Math.PI / 2;
+                // each petal tips outward based on spread
+                const tipAngle = angle * spread;
+                const baseAngle = angle * 0.6; // base stays closer to center
+
+                // control points for a beautiful petal shape
+                const p1x = cx + Math.cos(baseAngle) * 12;
+                const p1y = cy + Math.sin(baseAngle) * 12;
+
+                const tipX = cx + Math.cos(tipAngle) * petalLength;
+                const tipY = cy + Math.sin(tipAngle) * petalLength;
+
+                // perpendicular direction for width
+                const perpAngle = tipAngle + Math.PI / 2;
+                const perpX = Math.cos(perpAngle) * petalWidth * 0.5;
+                const perpY = Math.sin(perpAngle) * petalWidth * 0.5;
+
+                ctx.save();
+                ctx.shadowColor = primary;
+                ctx.shadowBlur = 15 * (0.2 + 0.8 * p);
+
+                const grad2 = ctx.createRadialGradient(
+                    p1x + (tipX - p1x) * 0.3, p1y + (tipY - p1y) * 0.3, 0,
+                    p1x + (tipX - p1x) * 0.6, p1y + (tipY - p1y) * 0.6, petalLength * 0.7
+                );
+                grad2.addColorStop(0, primary);
+                grad2.addColorStop(0.6, secondary);
+                grad2.addColorStop(1, 'rgba(60,30,40,0.2)');
+
+                ctx.beginPath();
+                ctx.moveTo(p1x, p1y);
+                ctx.quadraticCurveTo(
+                    p1x + (tipX - p1x) * 0.5 + perpX * 0.6,
+                    p1y + (tipY - p1y) * 0.5 + perpY * 0.6,
+                    tipX, tipY
+                );
+                ctx.quadraticCurveTo(
+                    p1x + (tipX - p1x) * 0.5 - perpX * 0.6,
+                    p1y + (tipY - p1y) * 0.5 - perpY * 0.6,
+                    p1x, p1y
+                );
+                ctx.closePath();
+
+                ctx.fillStyle = grad2;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.restore();
+            }
+
+            // center glow
+            const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 40 + 20 * p);
+            cg.addColorStop(0, 'rgba(255,240,220,0.7)');
+            cg.addColorStop(0.5, `rgba(220,180,150,${0.2 + 0.3 * p})`);
+            cg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = cg;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 40 + 20 * p, 0, Math.PI * 2);
+            ctx.fill();
+
+            // central pearl
+            ctx.shadowColor = primary;
+            ctx.shadowBlur = 30;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 8 + 6 * p, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,240,220,${0.4 + 0.5 * p})`;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        function drawFlame(p, config) {
+            const { primary, secondary, glow } = config.colors;
+            const cx = W / 2,
+                cy = H / 2 + 20;
+            const baseH = 140,
+                maxH = 260;
+            const h = lerp(baseH, maxH, p);
+            const w = h * 0.5;
+
+            // bg glow
+            const grad = ctx.createRadialGradient(cx, cy - h * 0.2, 0, cx, cy, h * 0.9 + 40);
+            grad.addColorStop(0, glow);
+            grad.addColorStop(0.5, 'rgba(0,0,0,0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, h * 0.9 + 40, 0, Math.PI * 2);
+            ctx.fill();
+
+            // flame shape
+            ctx.shadowColor = primary;
+            ctx.shadowBlur = 60 * (0.4 + 0.6 * p);
+            ctx.beginPath();
+            const pts = 24;
+            for (let i = 0; i <= pts; i++) {
+                const t = i / pts;
+                const angle = t * Math.PI * 2 - Math.PI / 2;
+                const wave = 1 + 0.12 * Math.sin(time * 0.5 + t * 4) + 0.08 * Math.sin(time * 0.8 + t * 7);
+                const r = (t < 0.5) ?
+                    w * 0.8 * (1 - t * 0.4) * wave :
+                    w * (1 - (t - 0.5) * 1.2) * (1 + 0.1 * Math.sin(time * 0.3 + t * 3));
+                const x = cx + Math.cos(angle) * r;
+                const y = cy - h * t * 0.95 + 20 * Math.sin(time * 0.2 + t * 2);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+
+            const g2 = ctx.createRadialGradient(cx, cy - h * 0.3, 0, cx, cy - h * 0.1, h * 0.8);
+            g2.addColorStop(0, '#fff8e8');
+            g2.addColorStop(0.2, primary);
+            g2.addColorStop(0.6, secondary);
+            g2.addColorStop(1, 'rgba(40,20,10,0.2)');
+            ctx.fillStyle = g2;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // inner glow
+            const g3 = ctx.createRadialGradient(cx, cy - h * 0.3, 0, cx, cy - h * 0.2, h * 0.3);
+            g3.addColorStop(0, 'rgba(255,250,240,0.5)');
+            g3.addColorStop(0.5, 'rgba(255,220,180,0.2)');
+            g3.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g3;
+            ctx.beginPath();
+            ctx.arc(cx, cy - h * 0.25, h * 0.25, 0, Math.PI * 2);
+            ctx.fill();
+
+            // sparks
+            for (let i = 0; i < 12; i++) {
+                const a = i / 12 * Math.PI * 2 + time * 0.1;
+                const d = h * 0.5 * (0.6 + 0.4 * Math.sin(time * 0.2 + i * 0.9));
+                const x = cx + Math.cos(a) * d;
+                const y = cy - h * 0.3 + Math.sin(a) * d * 0.3;
+                const s = 1.5 + 3 * (0.5 + 0.5 * Math.sin(time * 0.4 + i * 1.1));
+                ctx.beginPath();
+                ctx.arc(x, y, s * 0.5, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,220,160,${0.1 + 0.2 * p})`;
+                ctx.fill();
+            }
+            ctx.shadowBlur = 0;
+        }
+
+        // ── main draw ──
+        function draw() {
+            ctx.clearRect(0, 0, W, H);
+
+            const config = CONFIGS[mode];
+            const phaseData = getPhase(config, time);
+            const p = phaseData.p;
+            const phase = phaseData.phase;
+
+            // update instruction text
+            let mainText = '';
+            let subText = `${config.label} · ${config.sub}`;
+            if (mode === 'pranayama' || mode === 'mindfulness' || mode === 'vipassana') {
+                if (phase === 'inhale') mainText = config.instructionIn;
+                else if (phase === 'exhale') mainText = config.instructionOut;
+                else if (phase === 'holdIn') mainText = config.instructionHoldIn || 'Hold';
+                else if (phase === 'holdOut') mainText = config.instructionHoldOut || 'Hold';
+            } else if (mode === 'boxbreath') {
+                if (phase === 'inhale') mainText = config.instructionIn;
+                else if (phase === 'holdIn') mainText = config.instructionHoldIn;
+                else if (phase === 'exhale') mainText = config.instructionOut;
+                else if (phase === 'holdOut') mainText = config.instructionHoldOut;
+            }
+            mainInst.textContent = mainText || '…';
+            subInst.textContent = subText;
+
+            // draw based on shape
+            const shape = config.shape;
+            if (shape === 'circle') drawPranayama(p, config);
+            else if (shape === 'square') drawBoxBreath(p, config, phaseData);
+            else if (shape === 'lotus') drawLotus(p, config);
+            else if (shape === 'flame') drawFlame(p, config);
+
+            // small decorative ring
+            const cx = W / 2,
+                cy = H / 2;
+            ctx.strokeStyle = 'rgba(220,180,150,0.04)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 12]);
+            ctx.beginPath();
+            ctx.arc(cx, cy, 320 + 10 * Math.sin(time * 0.03), 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+
+        // ── animation loop ──
+        function loop(timestamp) {
+            if (!isActive) return;
+            const dt = 1 / 60;
+            time += dt;
+            draw();
+            animationId = requestAnimationFrame(loop);
+        }
+
+        // ── switch mode ──
+        function setMode(newMode) {
+            if (newMode === mode) return;
+            mode = newMode;
+            time = 0;
+
+            // update buttons
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.mode === mode);
+            });
+
+            // reset instruction
+            const config = CONFIGS[mode];
+            mainInst.textContent = config.instructionIn || 'Breathe';
+            subInst.textContent = `${config.label} · ${config.sub}`;
+        }
+
+        // ── init ──
+        function init() {
+            // button events
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setMode(btn.dataset.mode);
+                });
+            });
+
+            // start animation
+            isActive = true;
+            animationId = requestAnimationFrame(loop);
+
+            // initial draw
+            const config = CONFIGS[mode];
+            mainInst.textContent = config.instructionIn || 'Breathe';
+            subInst.textContent = `${config.label} · ${config.sub}`;
+        }
+
+        // ── cleanup ──
+        function cleanup() {
+            isActive = false;
+            if (animationId) cancelAnimationFrame(animationId);
+        }
+
+        // handle page visibility
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                isActive = false;
+                if (animationId) cancelAnimationFrame(animationId);
+            } else {
+                isActive = true;
+                animationId = requestAnimationFrame(loop);
+            }
+        });
+
+        // start
+        init();
+
+        // cleanup on page unload
+        window.addEventListener('beforeunload', cleanup);
+
+        console.log('🧘 Celebrate Breath — may your practice be kind and steady.');
+    </script>
+</body>
+</html>
